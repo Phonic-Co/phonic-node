@@ -111,9 +111,8 @@ await client.agents.create({
         }
     },
     tools: ["keypad_input"],
-    generate_no_input_poke_text: false,
+    generate_no_input_poke_text: true,
     no_input_poke_sec: 30,
-    no_input_poke_text: "Are you still there?",
     default_language: "en",
     additional_languages: ["es"],
     multilingual_mode: "request",
@@ -220,9 +219,8 @@ await client.agents.upsert({
         }
     },
     tools: ["keypad_input"],
-    generate_no_input_poke_text: false,
+    generate_no_input_poke_text: true,
     no_input_poke_sec: 30,
-    no_input_poke_text: "Are you still there?",
     default_language: "en",
     additional_languages: ["es"],
     multilingual_mode: "request",
@@ -475,9 +473,8 @@ await client.agents.update("nameOrId", {
         }
     },
     tools: ["keypad_input"],
-    generate_no_input_poke_text: false,
+    generate_no_input_poke_text: true,
     no_input_poke_sec: 30,
-    no_input_poke_text: "Are you still there?",
     default_language: "en",
     additional_languages: ["es"],
     multilingual_mode: "request",
@@ -4103,7 +4100,7 @@ await client.conversations.evaluate("id", {
 <dl>
 <dd>
 
-Initiates a call to a given phone number using Phonic's Twilio account.
+Initiates a call to a given phone number using Phonic's Twilio account. To call from your own phone number, use the [SIP outbound call](/api-reference/conversations/sip_outbound_call) endpoint (`/conversations/sip/outbound_call`) as described in the [SIP trunk guide](/docs/phone-numbers/using_custom_phone_numbers).
 </dd>
 </dl>
 </dd>
@@ -4129,9 +4126,8 @@ await client.conversations.outboundCall({
             "subject": "Chess"
         },
         voice_id: "sabrina",
-        generate_no_input_poke_text: false,
+        generate_no_input_poke_text: true,
         no_input_poke_sec: 30,
-        no_input_poke_text: "Are you still there?",
         no_input_end_conversation_sec: 180,
         default_language: "en",
         additional_languages: ["es"],

@@ -3,7 +3,7 @@
 import type * as Phonic from "../index.js";
 
 /**
- * Per-tool configuration overrides for built-in tools, keyed by built-in tool ID. The value's shape depends on the tool: `tool_keypad_input` and `tool_natural_conversation_ending` take a `speech_before_tool_call` config; `tool_web_search` takes a `speech_before_tool_call` config with an optional `can_run_during_user_speech` flag; `tool_choose_not_to_respond` takes a `respond_after_sec` config. A built-in tool referenced in `tools` but absent from this map uses its default configuration.
+ * Per-tool configuration overrides for built-in tools, keyed by built-in tool ID. The value's shape depends on the tool: `tool_keypad_input` and `tool_natural_conversation_ending` take a `speech_before_tool_call` config; `tool_web_search` and `tool_web_fetch` take a `speech_before_tool_call` config with an optional `can_run_during_user_speech` flag; `tool_choose_not_to_respond` takes a `respond_after_sec` config. A built-in tool referenced in `tools` but absent from this map uses its default configuration.
  */
 export type BuiltInToolConfigs = {
     [key: string]: BuiltInToolConfigs.Value;
