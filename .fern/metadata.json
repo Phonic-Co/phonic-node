@@ -18,9 +18,9 @@
         "packageManager": "yarn",
         "testFramework": "jest"
     },
-    "originGitCommit": "c2cc32f85049c4bb7c19737136935749b18f766d",
+    "originGitCommit": "49da48e6a38ae20e15c25b94133ee7306b4e4974",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
     "ciProvider": "github",
-    "sdkVersion": "0.33.7"
+    "sdkVersion": "0.33.11"
 }
