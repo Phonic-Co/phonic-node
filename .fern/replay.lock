@@ -222,7 +222,13 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-typescript-sdk: 3.108.4
-current_generation: 15c54a3bec75afce1cb42671271550a04030114c
+  - commit_sha: d6d63869e03f245aea6767a8848618940a9aba93
+    tree_hash: 21a8c18593262533f2d8b91817b19242db58c6b2
+    timestamp: 2026-12-09T03:02:45.667Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-typescript-sdk: 3.108.4
+current_generation: d6d63869e03f245aea6767a8848618940a9aba93
 patches:
   - id: patch-232dd473
     content_hash: sha256:21da2a96481d046177dd68fbedd1bc15666181d375a88ef5eebebec45ae8dc85
