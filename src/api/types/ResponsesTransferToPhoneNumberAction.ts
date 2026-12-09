@@ -9,7 +9,7 @@ export interface ResponsesTransferToPhoneNumberAction {
     /** The phone number the call would be transferred to, in E.164 format. Null when transferring to `sip` instead. */
     phone_number?: (string | null) | undefined;
     /** The SIP destination the call would be transferred to. Null when transferring to `phone_number` instead. */
-    sip?: (Phonic.TransferSip | null) | undefined;
+    sip?: (Phonic.ResponsesTransferSip | null) | undefined;
     /** Whether Phonic would detect whether the transfer reached a voicemail. */
     detect_voicemail: boolean;
     /** Whether the transfer would be placed from the agent's phone number. */

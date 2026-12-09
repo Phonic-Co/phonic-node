@@ -89,9 +89,9 @@ export interface Agent {
     max_conversation_duration_sec: number;
     /** Whether to listen for the beep at the end of a voicemail greeting and tell the agent when it hears one. Runs during the first 45 seconds of outbound phone calls and WebSocket conversations, and never on inbound phone calls. */
     detect_voicemail_tone: boolean;
-    /** How the user talks to the agent. `"speech"` takes user audio; `"text"` takes typed user turns sent with `generate_reply` and `user_message`. Must match `output_modality`. Agents with `"text"` modality cannot have phone numbers. */
+    /** How the user talks to the agent. `"speech"` takes user audio; `"text"` takes typed user turns sent with `generate_reply` and `user_message`. Must match `output_modality`. Agents with `"text"` modality cannot have phone numbers. `"text"` is enabled only by request; contact the Phonic team to turn it on for your organization. For testing an agent with text, you can use [turn replay](/docs/build/agents/replay) (`POST /conversation_items/{id}/replay`) or [`POST /responses`](/api-reference/responses/create). */
     input_modality: Agent.InputModality;
-    /** How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. */
+    /** How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`. */
     output_modality: Agent.OutputModality;
     /** When not `null`, the agent will call this endpoint to get configuration options. */
     configuration_endpoint: Agent.ConfigurationEndpoint | null;
@@ -204,13 +204,13 @@ export namespace Agent {
         VeryPatient: "very_patient",
     } as const;
     export type TurnTaking = (typeof TurnTaking)[keyof typeof TurnTaking];
-    /** How the user talks to the agent. `"speech"` takes user audio; `"text"` takes typed user turns sent with `generate_reply` and `user_message`. Must match `output_modality`. Agents with `"text"` modality cannot have phone numbers. */
+    /** How the user talks to the agent. `"speech"` takes user audio; `"text"` takes typed user turns sent with `generate_reply` and `user_message`. Must match `output_modality`. Agents with `"text"` modality cannot have phone numbers. `"text"` is enabled only by request; contact the Phonic team to turn it on for your organization. For testing an agent with text, you can use [turn replay](/docs/build/agents/replay) (`POST /conversation_items/{id}/replay`) or [`POST /responses`](/api-reference/responses/create). */
     export const InputModality = {
         Speech: "speech",
         Text: "text",
     } as const;
     export type InputModality = (typeof InputModality)[keyof typeof InputModality];
-    /** How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. */
+    /** How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`. */
     export const OutputModality = {
         Speech: "speech",
         Text: "text",
