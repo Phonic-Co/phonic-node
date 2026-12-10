@@ -249,7 +249,7 @@ export namespace ConfigOptions {
     export interface ConfigurationEndpoint {
         /** URL to call. Must be a publicly routable HTTPS URL without embedded credentials. */
         url: string;
-        /** Object of key-value pairs sent as headers when calling the endpoint. */
+        /** Object of key-value pairs sent as headers when calling the endpoint. Can't include `webhook-id`, `webhook-timestamp`, `webhook-signature`, `svix-id`, `svix-timestamp`, or `svix-signature` (case-insensitive); Phonic sets these to sign requests. */
         headers?: Record<string, string> | undefined;
         /** Timeout in milliseconds for the endpoint call. */
         timeout_ms?: number | undefined;
