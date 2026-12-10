@@ -2710,6 +2710,128 @@ await client.workspace.update({
 </dl>
 </details>
 
+<details><summary><code>client.workspace.<a href="/src/api/resources/workspace/client/Client.ts">getRequestSigningSecret</a>() -> Phonic.RequestSigningSecretResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the workspace's request signing secret. Phonic signs the
+requests it sends to configuration endpoints and webhook tools with
+this secret using the Standard Webhooks scheme (`webhook-id`,
+`webhook-timestamp` and `webhook-signature` headers), so you can
+verify they came from Phonic.
+
+Requires an API key with workspace access and no project
+restriction, or an access token.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.workspace.getRequestSigningSecret();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `WorkspaceClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.workspace.<a href="/src/api/resources/workspace/client/Client.ts">rotateRequestSigningSecret</a>() -> Phonic.RequestSigningSecretResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Generates a new request signing secret for the workspace and returns
+it. The previous secret stops working immediately, so requests signed
+with it no longer verify.
+
+Requires an API key with workspace access and no project
+restriction, or an access token with the `*:manage` permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.workspace.rotateRequestSigningSecret();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `WorkspaceClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## ApiKeys
 <details><summary><code>client.apiKeys.<a href="/src/api/resources/apiKeys/client/Client.ts">create</a>({ ...params }) -> Phonic.CreateApiKeyResponse</code></summary>
 <dl>

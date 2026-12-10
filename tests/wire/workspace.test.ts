@@ -207,4 +207,186 @@ describe("WorkspaceClient", () => {
             return await client.workspace.update();
         }).rejects.toThrow(Phonic.InternalServerError);
     });
+
+    test("get_request_signing_secret (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = { request_signing_secret: "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw" };
+
+        server
+            .mockEndpoint()
+            .get("/workspace/request-signing-secret")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.workspace.getRequestSigningSecret();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("get_request_signing_secret (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/workspace/request-signing-secret")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.workspace.getRequestSigningSecret();
+        }).rejects.toThrow(Phonic.UnauthorizedError);
+    });
+
+    test("get_request_signing_secret (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/workspace/request-signing-secret")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.workspace.getRequestSigningSecret();
+        }).rejects.toThrow(Phonic.ForbiddenError);
+    });
+
+    test("get_request_signing_secret (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/workspace/request-signing-secret")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.workspace.getRequestSigningSecret();
+        }).rejects.toThrow(Phonic.InternalServerError);
+    });
+
+    test("rotate_request_signing_secret (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = { request_signing_secret: "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw" };
+
+        server
+            .mockEndpoint()
+            .post("/workspace/request-signing-secret/rotate")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.workspace.rotateRequestSigningSecret();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("rotate_request_signing_secret (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/workspace/request-signing-secret/rotate")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.workspace.rotateRequestSigningSecret();
+        }).rejects.toThrow(Phonic.UnauthorizedError);
+    });
+
+    test("rotate_request_signing_secret (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/workspace/request-signing-secret/rotate")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.workspace.rotateRequestSigningSecret();
+        }).rejects.toThrow(Phonic.ForbiddenError);
+    });
+
+    test("rotate_request_signing_secret (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/workspace/request-signing-secret/rotate")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.workspace.rotateRequestSigningSecret();
+        }).rejects.toThrow(Phonic.InternalServerError);
+    });
 });

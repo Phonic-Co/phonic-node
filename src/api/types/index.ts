@@ -65,6 +65,7 @@ export * from "./Project.js";
 export * from "./ReadyToStartConversationPayload.js";
 export * from "./ReplayConversationItemResponse.js";
 export * from "./ReplayToolCall.js";
+export * from "./RequestSigningSecretResponse.js";
 export * from "./ResetPayload.js";
 export * from "./ResponsesAction.js";
 export * from "./ResponsesAssistantMessage.js";
