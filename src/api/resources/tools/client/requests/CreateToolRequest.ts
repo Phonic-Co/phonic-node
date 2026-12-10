@@ -198,7 +198,7 @@ export interface CreateToolRequest {
     endpoint_method?: CreateToolRequest.EndpointMethod;
     /** Required for webhook tools. Must be a publicly routable HTTPS URL without embedded credentials. May contain `{name}` placeholders in the path or query (not the scheme, host, port, or credentials), each filled by a required parameter with location `"url_path"`. */
     endpoint_url?: string;
-    /** Optional headers for webhook tools. */
+    /** Optional headers for webhook tools. Can't include `webhook-id`, `webhook-timestamp`, `webhook-signature`, `svix-id`, `svix-timestamp`, or `svix-signature` (case-insensitive); Phonic sets these to sign requests. */
     endpoint_headers?: Record<string, string>;
     /** Timeout for webhook tools. */
     endpoint_timeout_ms?: number;

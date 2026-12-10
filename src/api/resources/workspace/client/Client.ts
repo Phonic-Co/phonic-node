@@ -183,4 +183,176 @@ export class WorkspaceClient {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "PATCH", "/workspace");
     }
+
+    /**
+     * Returns the workspace's request signing secret. Phonic signs the
+     * requests it sends to configuration endpoints and webhook tools with
+     * this secret using the Standard Webhooks scheme (`webhook-id`,
+     * `webhook-timestamp` and `webhook-signature` headers), so you can
+     * verify they came from Phonic.
+     *
+     * Requires an API key with workspace access and no project
+     * restriction, or an access token.
+     *
+     * @param {WorkspaceClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Phonic.UnauthorizedError}
+     * @throws {@link Phonic.ForbiddenError}
+     * @throws {@link Phonic.InternalServerError}
+     * @throws {@link errors.PhonicError}
+     * @throws {@link errors.PhonicTimeoutError}
+     *
+     * @example
+     *     await client.workspace.getRequestSigningSecret()
+     */
+    public getRequestSigningSecret(
+        requestOptions?: WorkspaceClient.RequestOptions,
+    ): core.HttpResponsePromise<Phonic.RequestSigningSecretResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getRequestSigningSecret(requestOptions));
+    }
+
+    private async __getRequestSigningSecret(
+        requestOptions?: WorkspaceClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Phonic.RequestSigningSecretResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PhonicEnvironment.Default)
+                        .base,
+                "workspace/request-signing-secret",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Phonic.RequestSigningSecretResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Phonic.UnauthorizedError(
+                        _response.error.body as Phonic.BasicError,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Phonic.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 500:
+                    throw new Phonic.InternalServerError(
+                        _response.error.body as Phonic.BasicError,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.PhonicError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/workspace/request-signing-secret",
+        );
+    }
+
+    /**
+     * Generates a new request signing secret for the workspace and returns
+     * it. The previous secret stops working immediately, so requests signed
+     * with it no longer verify.
+     *
+     * Requires an API key with workspace access and no project
+     * restriction, or an access token with the `*:manage` permission.
+     *
+     * @param {WorkspaceClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Phonic.UnauthorizedError}
+     * @throws {@link Phonic.ForbiddenError}
+     * @throws {@link Phonic.InternalServerError}
+     * @throws {@link errors.PhonicError}
+     * @throws {@link errors.PhonicTimeoutError}
+     *
+     * @example
+     *     await client.workspace.rotateRequestSigningSecret()
+     */
+    public rotateRequestSigningSecret(
+        requestOptions?: WorkspaceClient.RequestOptions,
+    ): core.HttpResponsePromise<Phonic.RequestSigningSecretResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__rotateRequestSigningSecret(requestOptions));
+    }
+
+    private async __rotateRequestSigningSecret(
+        requestOptions?: WorkspaceClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Phonic.RequestSigningSecretResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PhonicEnvironment.Default)
+                        .base,
+                "workspace/request-signing-secret/rotate",
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Phonic.RequestSigningSecretResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new Phonic.UnauthorizedError(
+                        _response.error.body as Phonic.BasicError,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Phonic.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 500:
+                    throw new Phonic.InternalServerError(
+                        _response.error.body as Phonic.BasicError,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.PhonicError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/workspace/request-signing-secret/rotate",
+        );
+    }
 }

@@ -40,7 +40,7 @@ export interface UpdateToolRequest {
     endpoint_method?: UpdateToolRequest.EndpointMethod;
     /** URL for webhook tools. Must be a publicly routable HTTPS URL without embedded credentials. May contain `{name}` placeholders in the path or query (not the scheme, host, port, or credentials), each filled by a required parameter with location `"url_path"`. */
     endpoint_url?: string;
-    /** Headers for webhook tools. Set to null to clear existing headers. */
+    /** Headers for webhook tools. Set to null to clear existing headers. Can't include `webhook-id`, `webhook-timestamp`, `webhook-signature`, `svix-id`, `svix-timestamp`, or `svix-signature` (case-insensitive); Phonic sets these to sign requests. */
     endpoint_headers?: Record<string, string | null> | null;
     endpoint_timeout_ms?: number;
     tool_call_output_timeout_ms?: number;

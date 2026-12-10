@@ -202,7 +202,7 @@ export namespace OutboundCallConfig {
     export interface ConfigurationEndpoint {
         /** URL to call. Must be a publicly routable HTTPS URL without embedded credentials. */
         url: string;
-        /** Object of key-value pairs. */
+        /** Object of key-value pairs. Can't include `webhook-id`, `webhook-timestamp`, `webhook-signature`, `svix-id`, `svix-timestamp`, or `svix-signature` (case-insensitive); Phonic sets these to sign requests. */
         headers?: Record<string, string> | undefined;
         /** Timeout in milliseconds for the endpoint call. */
         timeout_ms?: number | undefined;
