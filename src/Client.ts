@@ -13,6 +13,7 @@ import { ResponsesClient } from "./api/resources/responses/client/Client.js";
 import { ToolsClient } from "./api/resources/tools/client/Client.js";
 import { TtsClient } from "./api/resources/tts/client/Client.js";
 import { VoicesClient } from "./api/resources/voices/client/Client.js";
+import { WatermarkClient } from "./api/resources/watermark/client/Client.js";
 import { WebhooksClient } from "./api/resources/webhooks/client/Client.js";
 import { WorkspaceClient } from "./api/resources/workspace/client/Client.js";
 import type { BaseClientOptions, BaseRequestOptions } from "./BaseClient.js";
@@ -52,6 +53,7 @@ export class PhonicClient {
     protected _externalStoragePolicies: ExternalStoragePoliciesClient | undefined;
     protected _mcpServers: McpServersClient | undefined;
     protected _webhooks: WebhooksClient | undefined;
+    protected _watermark: WatermarkClient | undefined;
 
     constructor(options: PhonicClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -115,6 +117,10 @@ export class PhonicClient {
 
     public get webhooks(): WebhooksClient {
         return (this._webhooks ??= new WebhooksClient(this._options));
+    }
+
+    public get watermark(): WatermarkClient {
+        return (this._watermark ??= new WatermarkClient(this._options));
     }
 
     /**

@@ -327,6 +327,114 @@ export class ConversationsClient {
     }
 
     /**
+     * Sends a control message into an active conversation — the same five control
+     * messages supported on the STS WebSocket (`add_system_message`, `generate_reply`,
+     * `say`, `update_system_prompt`, and `update_tools_subset`). Works for WebSocket,
+     * phone, and SIP calls alike.
+     *
+     * The endpoint waits up to 5 seconds for the running call to apply or reject the
+     * message.
+     *
+     * **Timeout caveat:** A `504` response is not a guaranteed no-op: a message already being
+     * processed when the endpoint times out can still take effect. For that reason this method
+     * does not retry unless `requestOptions.maxRetries` is set.
+     *
+     * @param {string} id - The ID of the active conversation to send the control message to.
+     * @param {Phonic.ConversationControlMessage} request
+     * @param {ConversationsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Phonic.BadRequestError}
+     * @throws {@link Phonic.UnauthorizedError}
+     * @throws {@link Phonic.ForbiddenError}
+     * @throws {@link Phonic.NotFoundError}
+     * @throws {@link Phonic.ConflictError}
+     * @throws {@link Phonic.InternalServerError}
+     * @throws {@link Phonic.GatewayTimeoutError}
+     *
+     * @example
+     *     await client.conversations.control("id", {
+     *         type: "add_system_message",
+     *         system_message: "The customer's order #4821 has just shipped."
+     *     })
+     */
+    public control(
+        id: string,
+        request: Phonic.ConversationControlMessage,
+        requestOptions?: ConversationsClient.RequestOptions,
+    ): core.HttpResponsePromise<Phonic.ConversationsControlResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__control(id, request, requestOptions));
+    }
+
+    private async __control(
+        id: string,
+        request: Phonic.ConversationControlMessage,
+        requestOptions?: ConversationsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Phonic.ConversationsControlResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PhonicEnvironment.Default)
+                        .base,
+                `conversations/${core.url.encodePathParam(id)}/control`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryParameters: requestOptions?.queryParams,
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            // No client-level fallback: a retried 504 could apply the message twice.
+            maxRetries: requestOptions?.maxRetries ?? 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Phonic.ConversationsControlResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Phonic.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Phonic.UnauthorizedError(
+                        _response.error.body as Phonic.BasicError,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Phonic.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Phonic.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Phonic.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 500:
+                    throw new Phonic.InternalServerError(
+                        _response.error.body as Phonic.BasicError,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new Phonic.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.PhonicError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/conversations/{id}/control");
+    }
+
+    /**
      * Deletes a conversation, scheduling its transcripts and audio recordings for deletion. The conversation must have ended.
      *
      * @param {string} id - The ID of the conversation to delete.
