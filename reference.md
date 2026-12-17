@@ -3537,6 +3537,7 @@ await client.webhooks.getSecret("id");
 </dl>
 </details>
 
+## Watermark
 ## ConversationItems
 <details><summary><code>client.conversationItems.<a href="/src/api/resources/conversationItems/client/Client.ts">replay</a>(id, { ...params }) -> Phonic.ReplayConversationItemResponse</code></summary>
 <dl>
@@ -3856,6 +3857,86 @@ await client.conversations.cancel("id");
 <dd>
 
 **id:** `string` — The ID of the conversation to cancel.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConversationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversations.<a href="/src/api/resources/conversations/client/Client.ts">control</a>(id, { ...params }) -> Phonic.ConversationsControlResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends a control message into an active conversation — the same five control
+messages supported on the STS WebSocket (`add_system_message`, `generate_reply`,
+`say`, `update_system_prompt`, and `update_tools_subset`). Works for WebSocket,
+phone, and SIP calls alike.
+
+The endpoint waits up to 5 seconds for the running call to apply or reject the
+message.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversations.control("id", {
+    type: "add_system_message",
+    system_message: "The customer's order #4821 has just shipped."
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The ID of the active conversation to send the control message to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Phonic.ConversationControlMessage` 
     
 </dd>
 </dl>

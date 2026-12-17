@@ -126,7 +126,7 @@ export interface AgentsCreateRequest {
     push_to_talk?: boolean;
     /** The intelligence level of the agent. `high` uses a more capable model for more complex reasoning, while `standard` is optimized for lower latency. */
     intelligence_level?: Phonic.CreateAgentRequest.IntelligenceLevel;
-    /** The Phonic speech-to-speech model to generate with. Omit it to use the current default model. */
+    /** The Phonic speech-to-speech model to generate with. `phonic-latest` uses the newest Phonic model and `phonic-1-latest` the newest Phonic 1 model, so an agent on one moves to new models as they ship. Omit it to use the current default model. */
     model?: Phonic.CreateAgentRequest.Model;
     /** The Phonic speech-to-speech model to generate with. This field is deprecated. Use `model` instead. */
     phonic_model?: Phonic.CreateAgentRequest.PhonicModel;

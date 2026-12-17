@@ -68,7 +68,7 @@ export interface GenerateResponsesRequest {
     project?: string;
     /** Tools the assistant may call that already exist - a built-in tool, passed by its built-in name or as a `built_in` object, or a transfer tool stored in `project`, referenced by name. Names must be unique and must not repeat a name in `tool_definitions`. Stored tools that are not transfer tools cannot be referenced by name here yet. For a stored built-in tool instance, pass the built-in itself (for example `choose_not_to_respond`, or a `built_in` object with its `tool_config`); define other stored tools inline as `tool_definitions` instead. */
     tools?: Phonic.ResponsesTool[];
-    /** The Phonic speech-to-speech model to generate with. Omit it to use the current default model. */
+    /** The Phonic speech-to-speech model to generate with. `phonic-latest` uses the newest Phonic model and `phonic-1-latest` the newest Phonic 1 model, so an agent on one moves to new models as they ship. Omit it to use the current default model. */
     model?: GenerateResponsesRequest.Model;
     /** The Phonic speech-to-speech model to generate with. This field is deprecated. Use `model` instead. */
     phonic_model?: GenerateResponsesRequest.PhonicModel;
@@ -80,13 +80,13 @@ export interface GenerateResponsesRequest {
 
 export namespace GenerateResponsesRequest {
     /**
-     * The Phonic speech-to-speech model to generate with. Omit it to use the current default model.
+     * The Phonic speech-to-speech model to generate with. `phonic-latest` uses the newest Phonic model and `phonic-1-latest` the newest Phonic 1 model, so an agent on one moves to new models as they ship. Omit it to use the current default model.
      */
-    export type Model = "phonic-0.5" | "phonic-1" | "phonic-1.1" | string;
+    export type Model = "phonic-0.5" | "phonic-1" | "phonic-1.1" | "phonic-latest" | "phonic-1-latest" | string;
     /**
      * The Phonic speech-to-speech model to generate with. This field is deprecated. Use `model` instead.
      */
-    export type PhonicModel = "phonic-0.5" | "phonic-1" | "phonic-1.1" | string;
+    export type PhonicModel = "phonic-0.5" | "phonic-1" | "phonic-1.1" | "phonic-latest" | "phonic-1-latest" | string;
     /** The intelligence level of the assistant. `high` uses a more capable model for more complex reasoning, while `standard` is optimized for lower latency. */
     export const IntelligenceLevel = {
         Standard: "standard",

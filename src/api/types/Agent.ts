@@ -69,7 +69,7 @@ export interface Agent {
     push_to_talk: boolean;
     /** The intelligence level of the agent. `high` uses a more capable model for more complex reasoning, while `standard` is optimized for lower latency. */
     intelligence_level: Agent.IntelligenceLevel;
-    /** The Phonic speech-to-speech model to generate with. Omit it to use the current default model. */
+    /** The Phonic speech-to-speech model to generate with. `phonic-latest` uses the newest Phonic model and `phonic-1-latest` the newest Phonic 1 model, so an agent on one moves to new models as they ship. Omit it to use the current default model. */
     model: Agent.Model;
     /** The Phonic speech-to-speech model to generate with. This field is deprecated. Use `model` instead. */
     phonic_model?: Agent.PhonicModel | undefined;
@@ -178,13 +178,13 @@ export namespace Agent {
     } as const;
     export type IntelligenceLevel = (typeof IntelligenceLevel)[keyof typeof IntelligenceLevel];
     /**
-     * The Phonic speech-to-speech model to generate with. Omit it to use the current default model.
+     * The Phonic speech-to-speech model to generate with. `phonic-latest` uses the newest Phonic model and `phonic-1-latest` the newest Phonic 1 model, so an agent on one moves to new models as they ship. Omit it to use the current default model.
      */
-    export type Model = "phonic-0.5" | "phonic-1" | "phonic-1.1" | string;
+    export type Model = "phonic-0.5" | "phonic-1" | "phonic-1.1" | "phonic-latest" | "phonic-1-latest" | string;
     /**
      * The Phonic speech-to-speech model to generate with. This field is deprecated. Use `model` instead.
      */
-    export type PhonicModel = "phonic-0.5" | "phonic-1" | "phonic-1.1" | string;
+    export type PhonicModel = "phonic-0.5" | "phonic-1" | "phonic-1.1" | "phonic-latest" | "phonic-1-latest" | string;
     export type PronunciationDictionary = PronunciationDictionary.Item[];
 
     export namespace PronunciationDictionary {

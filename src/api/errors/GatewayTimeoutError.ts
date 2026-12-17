@@ -2,12 +2,9 @@
 
 import type * as core from "../../core/index.js";
 import * as errors from "../../errors/index.js";
-import type * as Phonic from "../index.js";
 
 export class GatewayTimeoutError extends errors.PhonicError {
-    public declare readonly body: Phonic.Error_;
-
-    constructor(body: Phonic.Error_, rawResponse?: core.RawResponse) {
+    constructor(body?: unknown, rawResponse?: core.RawResponse) {
         super({
             message: "GatewayTimeoutError",
             statusCode: 504,

@@ -33,6 +33,7 @@ export * as tts from "./tts/index.js";
 export * from "./voices/client/requests/index.js";
 export * as voices from "./voices/index.js";
 export * from "./voices/types/index.js";
+export * as watermark from "./watermark/index.js";
 export * from "./webhooks/client/requests/index.js";
 export * as webhooks from "./webhooks/index.js";
 export * from "./webhooks/types/index.js";

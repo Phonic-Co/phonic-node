@@ -1,6 +1,6 @@
 {
     "name": "phonic",
-    "version": "0.33.13",
+    "version": "0.33.20",
     "private": false,
     "repository": {
         "type": "git",
@@ -121,6 +121,17 @@
                 "default": "./dist/cjs/api/resources/webhooks/exports.js"
             },
             "default": "./dist/cjs/api/resources/webhooks/exports.js"
+        },
+        "./watermark": {
+            "import": {
+                "types": "./dist/esm/api/resources/watermark/exports.d.mts",
+                "default": "./dist/esm/api/resources/watermark/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/watermark/exports.d.ts",
+                "default": "./dist/cjs/api/resources/watermark/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/watermark/exports.js"
         },
         "./conversationItems": {
             "import": {
