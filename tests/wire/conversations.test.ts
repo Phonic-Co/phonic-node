@@ -842,7 +842,7 @@ describe("ConversationsClient", () => {
             environment: { base: server.baseUrl, production: server.baseUrl },
         });
 
-        const rawResponseBody = {};
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -854,6 +854,330 @@ describe("ConversationsClient", () => {
 
         await expect(async () => {
             return await client.conversations.cancel("id");
+        }).rejects.toThrow(Phonic.GatewayTimeoutError);
+    });
+
+    test("control (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = {
+            type: "add_system_message",
+            system_message: "The customer's order #4821 has just shipped.",
+        };
+        const rawResponseBody = { success: true };
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/control")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.conversations.control("id", {
+            type: "add_system_message",
+            system_message: "The customer's order #4821 has just shipped.",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("control (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = { type: "generate_reply" };
+        const rawResponseBody = { success: true };
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/control")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.conversations.control("id", {
+            type: "generate_reply",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("control (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = { type: "say", text: "This call is being recorded." };
+        const rawResponseBody = { success: true };
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/control")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.conversations.control("id", {
+            type: "say",
+            text: "This call is being recorded.",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("control (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = { type: "update_tools_subset", tools: ["keypad_input", "natural_conversation_ending"] };
+        const rawResponseBody = { success: true };
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/control")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.conversations.control("id", {
+            type: "update_tools_subset",
+            tools: ["keypad_input", "natural_conversation_ending"],
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("control (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = {
+            type: "update_system_prompt",
+            system_prompt: "You are now a technical support specialist.",
+        };
+        const rawResponseBody = { success: true };
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/control")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.conversations.control("id", {
+            type: "update_system_prompt",
+            system_prompt: "You are now a technical support specialist.",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("control (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = { type: "add_system_message", system_message: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/control")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversations.control("id", {
+                type: "add_system_message",
+                system_message: "x",
+            });
+        }).rejects.toThrow(Phonic.BadRequestError);
+    });
+
+    test("control (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = { type: "add_system_message", system_message: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/control")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversations.control("id", {
+                type: "add_system_message",
+                system_message: "x",
+            });
+        }).rejects.toThrow(Phonic.UnauthorizedError);
+    });
+
+    test("control (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = { type: "add_system_message", system_message: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/control")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversations.control("id", {
+                type: "add_system_message",
+                system_message: "x",
+            });
+        }).rejects.toThrow(Phonic.ForbiddenError);
+    });
+
+    test("control (9)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = { type: "add_system_message", system_message: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/control")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversations.control("id", {
+                type: "add_system_message",
+                system_message: "x",
+            });
+        }).rejects.toThrow(Phonic.NotFoundError);
+    });
+
+    test("control (10)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = { type: "add_system_message", system_message: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/control")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversations.control("id", {
+                type: "add_system_message",
+                system_message: "x",
+            });
+        }).rejects.toThrow(Phonic.ConflictError);
+    });
+
+    test("control (11)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = { type: "add_system_message", system_message: "x" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/control")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversations.control("id", {
+                type: "add_system_message",
+                system_message: "x",
+            });
+        }).rejects.toThrow(Phonic.InternalServerError);
+    });
+
+    test("control (12)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = { type: "add_system_message", system_message: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/control")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(504)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversations.control("id", {
+                type: "add_system_message",
+                system_message: "x",
+            });
         }).rejects.toThrow(Phonic.GatewayTimeoutError);
     });
 
