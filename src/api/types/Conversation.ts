@@ -13,8 +13,8 @@ export interface Conversation {
     project: Conversation.Project;
     /** External ID for conversation tracking. */
     external_id: string | null;
-    /** The origin of the conversation. */
-    origin: Conversation.Origin;
+    /** The origin of the conversation. `null` when unknown. */
+    origin: Conversation.Origin | null;
     /** The Phonic speech-to-speech model used for the conversation. */
     model: Conversation.Model;
     /** Will be `true` if welcome message was automatically generated. */
@@ -103,14 +103,16 @@ export interface Conversation {
     input_modality: Conversation.InputModality;
     /** Whether the agent replied with `"speech"` or `"text"` in the conversation. */
     output_modality: Conversation.OutputModality;
+    /** Milliseconds the agent waited before playing the welcome message. */
+    welcome_message_delay_ms: number;
     /** Results from conversation evaluations and extractions. */
     task_results: Record<string, unknown>;
     /** Array of conversation items (turns). */
     items: Phonic.ConversationItem[];
     /** Phone call metadata. `null` for non-phone call conversations. */
     call_info: Conversation.CallInfo | null;
-    /** Analysis of the conversation including latencies and interruptions. */
-    analysis: Phonic.ConversationAnalysis;
+    /** Analysis of the conversation including latencies and interruptions. `null` when the transcripts or audio recordings have been deleted. */
+    analysis: Phonic.ConversationAnalysis | null;
     /** Whether PII and PHI have been redacted from the conversation. */
     is_redacted?: boolean | undefined;
     /** The redacted transcript of the conversation. `null` when the conversation is not redacted. */
@@ -152,7 +154,7 @@ export namespace Conversation {
         name: string;
     }
 
-    /** The origin of the conversation. */
+    /** The origin of the conversation. `null` when unknown. */
     export const Origin = {
         Web: "web",
         WebPlayground: "web-playground",
@@ -192,6 +194,7 @@ export namespace Conversation {
         ConfigurationEndpointTimedOut: "configuration_endpoint_timed_out",
         ConfigurationEndpointError: "configuration_endpoint_error",
         ConfigurationEndpointInvalidResponse: "configuration_endpoint_invalid_response",
+        ConfigurationEndpointRejected: "configuration_endpoint_rejected",
         Error: "error",
     } as const;
     export type EndedBy = (typeof EndedBy)[keyof typeof EndedBy];

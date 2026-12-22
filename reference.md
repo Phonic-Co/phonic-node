@@ -128,6 +128,7 @@ await client.agents.create({
     detect_voicemail_tone: true,
     input_modality: "speech",
     output_modality: "speech",
+    welcome_message_delay_ms: 0,
     configuration_endpoint: {
         url: "https://api.example.com/config",
         headers: {
@@ -236,6 +237,7 @@ await client.agents.upsert({
     detect_voicemail_tone: true,
     input_modality: "speech",
     output_modality: "speech",
+    welcome_message_delay_ms: 0,
     configuration_endpoint: {
         url: "https://api.example.com/config",
         headers: {
@@ -490,6 +492,7 @@ await client.agents.update("nameOrId", {
     detect_voicemail_tone: true,
     input_modality: "speech",
     output_modality: "speech",
+    welcome_message_delay_ms: 0,
     configuration_endpoint: {
         url: "https://api.example.com/config",
         headers: {
@@ -4347,6 +4350,7 @@ await client.conversations.outboundCall({
         detect_voicemail_tone: true,
         input_modality: "speech",
         output_modality: "speech",
+        welcome_message_delay_ms: 0,
         tools: ["keypad_input"]
     },
     dry_run: false

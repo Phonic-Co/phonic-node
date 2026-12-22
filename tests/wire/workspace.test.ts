@@ -21,7 +21,22 @@ describe("WorkspaceClient", () => {
             logo_url: "https://example.com/logo.png",
             invite_link_allowed_domains: ["example.com"],
             ip_allowlist: ["203.0.113.0/24"],
-            alerts: { configuration_endpoint_error: { emails: ["oncall@example.com"] } },
+            is_discoverable: false,
+            alerts: {
+                configuration_endpoint_error: {
+                    emails: ["oncall@example.com"],
+                    roles: ["admin"],
+                    member_user_ids: ["member_user_ids"],
+                    version: 1,
+                },
+                workspace_concurrency_limit: {
+                    emails: ["emails"],
+                    roles: ["owner"],
+                    member_user_ids: ["member_user_ids"],
+                    version: 0,
+                },
+                billing: { emails: ["emails"], roles: ["owner"], member_user_ids: ["member_user_ids"], version: 0 },
+            },
         };
 
         server.mockEndpoint().get("/workspace").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
@@ -185,6 +200,30 @@ describe("WorkspaceClient", () => {
     });
 
     test("update (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/workspace")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.workspace.update();
+        }).rejects.toThrow(Phonic.ConflictError);
+    });
+
+    test("update (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new PhonicClient({
             maxRetries: 0,
