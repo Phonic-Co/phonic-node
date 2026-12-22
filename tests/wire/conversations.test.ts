@@ -71,6 +71,7 @@ describe("ConversationsClient", () => {
                     detect_voicemail_tone: true,
                     input_modality: "speech",
                     output_modality: "speech",
+                    welcome_message_delay_ms: 0,
                     task_results: { key: "value" },
                     items: [
                         {
@@ -97,7 +98,6 @@ describe("ConversationsClient", () => {
                             item_idx: 1,
                             role: "assistant",
                             live_transcript: "Of course! I'd be happy to help you book an appointment.",
-                            post_call_transcript: "Of course! I'd be happy to help you book an appointment.",
                             duration_ms: 3000,
                             started_at: "2025-07-30T23:45:02Z",
                             voice_id: "sabrina",
@@ -201,6 +201,7 @@ describe("ConversationsClient", () => {
                 detect_voicemail_tone: true,
                 input_modality: "speech",
                 output_modality: "speech",
+                welcome_message_delay_ms: 0,
                 task_results: { key: "value" },
                 items: [
                     {
@@ -227,7 +228,6 @@ describe("ConversationsClient", () => {
                         item_idx: 1,
                         role: "assistant",
                         live_transcript: "Of course! I'd be happy to help you book an appointment.",
-                        post_call_transcript: "Of course! I'd be happy to help you book an appointment.",
                         duration_ms: 3000,
                         started_at: "2025-07-30T23:45:02Z",
                         voice_id: "sabrina",
@@ -417,6 +417,7 @@ describe("ConversationsClient", () => {
                 detect_voicemail_tone: true,
                 input_modality: "speech",
                 output_modality: "speech",
+                welcome_message_delay_ms: 0,
                 task_results: { key: "value" },
                 items: [
                     {
@@ -443,7 +444,6 @@ describe("ConversationsClient", () => {
                         item_idx: 1,
                         role: "assistant",
                         live_transcript: "Of course! I'd be happy to help you book an appointment.",
-                        post_call_transcript: "Of course! I'd be happy to help you book an appointment.",
                         duration_ms: 3000,
                         started_at: "2025-07-30T23:45:02Z",
                         voice_id: "sabrina",
@@ -500,6 +500,23 @@ describe("ConversationsClient", () => {
             environment: { base: server.baseUrl, production: server.baseUrl },
         });
 
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/conversations/id").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.conversations.get("id");
+        }).rejects.toThrow(Phonic.BadRequestError);
+    });
+
+    test("get (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
         const rawResponseBody = {};
 
         server.mockEndpoint().get("/conversations/id").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
@@ -509,7 +526,7 @@ describe("ConversationsClient", () => {
         }).rejects.toThrow(Phonic.UnauthorizedError);
     });
 
-    test("get (3)", async () => {
+    test("get (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new PhonicClient({
             maxRetries: 0,
@@ -526,7 +543,7 @@ describe("ConversationsClient", () => {
         }).rejects.toThrow(Phonic.ForbiddenError);
     });
 
-    test("get (4)", async () => {
+    test("get (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new PhonicClient({
             maxRetries: 0,
@@ -543,7 +560,7 @@ describe("ConversationsClient", () => {
         }).rejects.toThrow(Phonic.NotFoundError);
     });
 
-    test("get (5)", async () => {
+    test("get (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new PhonicClient({
             maxRetries: 0,
@@ -1286,6 +1303,29 @@ describe("ConversationsClient", () => {
             .mockEndpoint()
             .get("/conversations/id/analysis")
             .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversations.getAnalysis("id");
+        }).rejects.toThrow(Phonic.UnprocessableEntityError);
+    });
+
+    test("get_analysis (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/conversations/id/analysis")
+            .respondWith()
             .statusCode(500)
             .jsonBody(rawResponseBody)
             .build();
@@ -1404,6 +1444,29 @@ describe("ConversationsClient", () => {
     });
 
     test("list_extractions (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/conversations/id/extractions")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversations.listExtractions("id");
+        }).rejects.toThrow(Phonic.UnprocessableEntityError);
+    });
+
+    test("list_extractions (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new PhonicClient({
             maxRetries: 0,
@@ -1572,6 +1635,32 @@ describe("ConversationsClient", () => {
             .post("/conversations/id/extractions")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversations.extractData("id", {
+                schema_id: "schema_id",
+            });
+        }).rejects.toThrow(Phonic.UnprocessableEntityError);
+    });
+
+    test("extract_data (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = { schema_id: "schema_id" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/extractions")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(500)
             .jsonBody(rawResponseBody)
             .build();
@@ -1684,6 +1773,29 @@ describe("ConversationsClient", () => {
     });
 
     test("list_evaluations (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .get("/conversations/id/evals")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversations.listEvaluations("id");
+        }).rejects.toThrow(Phonic.UnprocessableEntityError);
+    });
+
+    test("list_evaluations (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new PhonicClient({
             maxRetries: 0,
@@ -1850,6 +1962,32 @@ describe("ConversationsClient", () => {
             .post("/conversations/id/evals")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.conversations.evaluate("id", {
+                prompt_id: "prompt_id",
+            });
+        }).rejects.toThrow(Phonic.UnprocessableEntityError);
+    });
+
+    test("evaluate (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = { prompt_id: "prompt_id" };
+        const rawResponseBody = {};
+
+        server
+            .mockEndpoint()
+            .post("/conversations/id/evals")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(500)
             .jsonBody(rawResponseBody)
             .build();
@@ -1891,6 +2029,7 @@ describe("ConversationsClient", () => {
                 detect_voicemail_tone: true,
                 input_modality: "speech",
                 output_modality: "speech",
+                welcome_message_delay_ms: 0,
                 tools: ["keypad_input"],
             },
             dry_run: false,
@@ -1937,6 +2076,7 @@ describe("ConversationsClient", () => {
                 detect_voicemail_tone: true,
                 input_modality: "speech",
                 output_modality: "speech",
+                welcome_message_delay_ms: 0,
                 tools: ["keypad_input"],
             },
             dry_run: false,
@@ -1974,6 +2114,7 @@ describe("ConversationsClient", () => {
                 detect_voicemail_tone: true,
                 input_modality: "speech",
                 output_modality: "speech",
+                welcome_message_delay_ms: 0,
                 tools: ["keypad_input"],
             },
             dry_run: false,
@@ -2020,6 +2161,7 @@ describe("ConversationsClient", () => {
                 detect_voicemail_tone: true,
                 input_modality: "speech",
                 output_modality: "speech",
+                welcome_message_delay_ms: 0,
                 tools: ["keypad_input"],
             },
             dry_run: false,

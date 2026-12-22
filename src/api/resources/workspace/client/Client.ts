@@ -105,6 +105,7 @@ export class WorkspaceClient {
      * @throws {@link Phonic.BadRequestError}
      * @throws {@link Phonic.UnauthorizedError}
      * @throws {@link Phonic.ForbiddenError}
+     * @throws {@link Phonic.ConflictError}
      * @throws {@link Phonic.InternalServerError}
      * @throws {@link errors.PhonicError}
      * @throws {@link errors.PhonicTimeoutError}
@@ -167,6 +168,8 @@ export class WorkspaceClient {
                     );
                 case 403:
                     throw new Phonic.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Phonic.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Phonic.InternalServerError(
                         _response.error.body as Phonic.BasicError,

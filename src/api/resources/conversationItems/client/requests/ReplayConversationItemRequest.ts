@@ -9,7 +9,7 @@ export interface ReplayConversationItemRequest {
     model?: ReplayConversationItemRequest.Model;
     /** The system prompt to use when generating replay responses. Use this to test prompt changes against this conversation turn. Omit it to replay the turn with the system prompt it originally ran with. */
     system_prompt?: string;
-    /** Number of alternative responses to generate. */
+    /** Number of alternative responses to generate. To sample several responses for the same turn, send one request with a larger `num_responses` instead of repeating the request. */
     num_responses?: number;
 }
 

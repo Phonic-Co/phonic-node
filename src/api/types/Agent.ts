@@ -75,6 +75,8 @@ export interface Agent {
     phonic_model?: Agent.PhonicModel | undefined;
     /** These words, or short phrases, will be more accurately recognized by the agent. */
     boosted_keywords: string[];
+    /** IDs of the MCP servers whose tools are available to the agent. */
+    mcp_server_ids?: string[] | undefined;
     /** Names of observability integrations enabled for the agent. Each must be one of the supported providers. */
     observability_integrations?: "braintrust"[] | undefined;
     /** Name of the external storage policy that conversation artifacts are delivered to. `null` when the agent doesn't deliver artifacts to external storage. */
@@ -93,6 +95,8 @@ export interface Agent {
     input_modality: Agent.InputModality;
     /** How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`. */
     output_modality: Agent.OutputModality;
+    /** Milliseconds to wait before playing the welcome message. */
+    welcome_message_delay_ms: number;
     /** When not `null`, the agent will call this endpoint to get configuration options. */
     configuration_endpoint: Agent.ConfigurationEndpoint | null;
     /** Float between 0.0 and 1.0 representing the percentage of inbound calls handled by Agent. Requires `phone_number` to be set when less than 1.0. */

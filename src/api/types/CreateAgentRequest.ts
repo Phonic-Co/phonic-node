@@ -95,6 +95,8 @@ export interface CreateAgentRequest {
     input_modality?: CreateAgentRequest.InputModality | undefined;
     /** How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`. */
     output_modality?: CreateAgentRequest.OutputModality | undefined;
+    /** Milliseconds to wait before playing the welcome message. */
+    welcome_message_delay_ms?: number | undefined;
     /** When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options. */
     configuration_endpoint?: (CreateAgentRequest.ConfigurationEndpoint | null) | undefined;
     /** Float between 0.0 and 1.0 representing the percentage of inbound calls handled by Agent. Defaults to `1.0`. Requires `phone_number` to be set when less than 1.0. */

@@ -57,7 +57,7 @@ export namespace AgentsAddCustomPhoneNumberRequest {
     export interface Sip {
         /** SIP signaling transport used for calls on this phone number. The SIP address must not carry a `;transport=` parameter; set it here instead. */
         transport?: Sip.Transport | undefined;
-        /** Whether media (SRTP) encryption is used on calls on this phone number. */
+        /** Whether media (SRTP) encryption is used on calls on this phone number. With `disabled`, an inbound SRTP offer is answered with unencrypted RTP rather than rejected. `allowed` uses SRTP when the carrier offers it; `required` rejects calls that can't negotiate SRTP. Numbers added through an agent's `custom_phone_numbers` always use `disabled`. */
         media_encryption?: Sip.MediaEncryption | undefined;
     }
 
@@ -70,7 +70,7 @@ export namespace AgentsAddCustomPhoneNumberRequest {
             Tls: "tls",
         } as const;
         export type Transport = (typeof Transport)[keyof typeof Transport];
-        /** Whether media (SRTP) encryption is used on calls on this phone number. */
+        /** Whether media (SRTP) encryption is used on calls on this phone number. With `disabled`, an inbound SRTP offer is answered with unencrypted RTP rather than rejected. `allowed` uses SRTP when the carrier offers it; `required` rejects calls that can't negotiate SRTP. Numbers added through an agent's `custom_phone_numbers` always use `disabled`. */
         export const MediaEncryption = {
             Disabled: "disabled",
             Allowed: "allowed",

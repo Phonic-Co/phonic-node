@@ -59,6 +59,7 @@ describe("AgentsClient", () => {
                     intelligence_level: "standard",
                     model: "phonic-0.5",
                     boosted_keywords: ["Load ID", "dispatch"],
+                    mcp_server_ids: ["mcp_server_ids"],
                     observability_integrations: ["braintrust"],
                     external_storage_policy: "conversation_archive",
                     pronunciation_dictionary: [{ word: "Phuket", pronunciation: "Poo-ket" }],
@@ -68,6 +69,7 @@ describe("AgentsClient", () => {
                     detect_voicemail_tone: true,
                     input_modality: "speech",
                     output_modality: "speech",
+                    welcome_message_delay_ms: 0,
                     configuration_endpoint: {
                         url: "https://api.example.com/config",
                         headers: { Authorization: "Bearer token123" },
@@ -186,6 +188,7 @@ describe("AgentsClient", () => {
             detect_voicemail_tone: true,
             input_modality: "speech",
             output_modality: "speech",
+            welcome_message_delay_ms: 0,
             configuration_endpoint: {
                 url: "https://api.example.com/config",
                 headers: { Authorization: "Bearer token123" },
@@ -243,6 +246,7 @@ describe("AgentsClient", () => {
             detect_voicemail_tone: true,
             input_modality: "speech",
             output_modality: "speech",
+            welcome_message_delay_ms: 0,
             configuration_endpoint: {
                 url: "https://api.example.com/config",
                 headers: {
@@ -366,6 +370,32 @@ describe("AgentsClient", () => {
             environment: { base: server.baseUrl, production: server.baseUrl },
         });
         const rawRequestBody = { name: "name" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/agents")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.agents.create({
+                name: "name",
+            });
+        }).rejects.toThrow(Phonic.ConflictError);
+    });
+
+    test("create (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
         const rawResponseBody = {};
 
         server
@@ -418,6 +448,7 @@ describe("AgentsClient", () => {
             detect_voicemail_tone: true,
             input_modality: "speech",
             output_modality: "speech",
+            welcome_message_delay_ms: 0,
             configuration_endpoint: {
                 url: "https://api.example.com/config",
                 headers: { Authorization: "Bearer token123" },
@@ -466,6 +497,7 @@ describe("AgentsClient", () => {
                 intelligence_level: "standard",
                 model: "phonic-0.5",
                 boosted_keywords: ["Load ID", "dispatch"],
+                mcp_server_ids: ["mcp_server_ids"],
                 observability_integrations: ["braintrust"],
                 external_storage_policy: "conversation_archive",
                 pronunciation_dictionary: [{ word: "Phuket", pronunciation: "Poo-ket" }],
@@ -475,6 +507,7 @@ describe("AgentsClient", () => {
                 detect_voicemail_tone: true,
                 input_modality: "speech",
                 output_modality: "speech",
+                welcome_message_delay_ms: 0,
                 configuration_endpoint: {
                     url: "https://api.example.com/config",
                     headers: { Authorization: "Bearer token123" },
@@ -552,6 +585,7 @@ describe("AgentsClient", () => {
             detect_voicemail_tone: true,
             input_modality: "speech",
             output_modality: "speech",
+            welcome_message_delay_ms: 0,
             configuration_endpoint: {
                 url: "https://api.example.com/config",
                 headers: {
@@ -717,6 +751,7 @@ describe("AgentsClient", () => {
                 intelligence_level: "standard",
                 model: "phonic-0.5",
                 boosted_keywords: ["Load ID", "dispatch"],
+                mcp_server_ids: ["mcp_server_ids"],
                 observability_integrations: ["braintrust"],
                 external_storage_policy: "conversation_archive",
                 pronunciation_dictionary: [{ word: "Phuket", pronunciation: "Poo-ket" }],
@@ -726,6 +761,7 @@ describe("AgentsClient", () => {
                 detect_voicemail_tone: true,
                 input_modality: "speech",
                 output_modality: "speech",
+                welcome_message_delay_ms: 0,
                 configuration_endpoint: {
                     url: "https://api.example.com/config",
                     headers: { Authorization: "Bearer token123" },
@@ -898,6 +934,7 @@ describe("AgentsClient", () => {
             detect_voicemail_tone: true,
             input_modality: "speech",
             output_modality: "speech",
+            welcome_message_delay_ms: 0,
             configuration_endpoint: {
                 url: "https://api.example.com/config",
                 headers: { Authorization: "Bearer token123" },
@@ -945,6 +982,7 @@ describe("AgentsClient", () => {
                 intelligence_level: "standard",
                 model: "phonic-0.5",
                 boosted_keywords: ["Load ID", "dispatch"],
+                mcp_server_ids: ["mcp_server_ids"],
                 observability_integrations: ["braintrust"],
                 external_storage_policy: "conversation_archive",
                 pronunciation_dictionary: [{ word: "Phuket", pronunciation: "Poo-ket" }],
@@ -954,6 +992,7 @@ describe("AgentsClient", () => {
                 detect_voicemail_tone: true,
                 input_modality: "speech",
                 output_modality: "speech",
+                welcome_message_delay_ms: 0,
                 configuration_endpoint: {
                     url: "https://api.example.com/config",
                     headers: { Authorization: "Bearer token123" },
@@ -1029,6 +1068,7 @@ describe("AgentsClient", () => {
             detect_voicemail_tone: true,
             input_modality: "speech",
             output_modality: "speech",
+            welcome_message_delay_ms: 0,
             configuration_endpoint: {
                 url: "https://api.example.com/config",
                 headers: {

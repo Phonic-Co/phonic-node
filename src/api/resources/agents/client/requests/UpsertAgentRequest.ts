@@ -42,6 +42,7 @@ import type * as Phonic from "../../../../index.js";
  *         detect_voicemail_tone: true,
  *         input_modality: "speech",
  *         output_modality: "speech",
+ *         welcome_message_delay_ms: 0,
  *         configuration_endpoint: {
  *             url: "https://api.example.com/config",
  *             headers: {
