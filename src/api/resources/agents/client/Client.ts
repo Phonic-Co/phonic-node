@@ -116,6 +116,7 @@ export class AgentsClient {
      * @throws {@link Phonic.UnauthorizedError}
      * @throws {@link Phonic.ForbiddenError}
      * @throws {@link Phonic.NotFoundError}
+     * @throws {@link Phonic.ConflictError}
      * @throws {@link Phonic.InternalServerError}
      * @throws {@link errors.PhonicError}
      * @throws {@link errors.PhonicTimeoutError}
@@ -159,6 +160,7 @@ export class AgentsClient {
      *         detect_voicemail_tone: true,
      *         input_modality: "speech",
      *         output_modality: "speech",
+     *         welcome_message_delay_ms: 0,
      *         configuration_endpoint: {
      *             url: "https://api.example.com/config",
      *             headers: {
@@ -229,6 +231,8 @@ export class AgentsClient {
                     throw new Phonic.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Phonic.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Phonic.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Phonic.InternalServerError(
                         _response.error.body as Phonic.BasicError,
@@ -298,6 +302,7 @@ export class AgentsClient {
      *         detect_voicemail_tone: true,
      *         input_modality: "speech",
      *         output_modality: "speech",
+     *         welcome_message_delay_ms: 0,
      *         configuration_endpoint: {
      *             url: "https://api.example.com/config",
      *             headers: {
@@ -594,6 +599,7 @@ export class AgentsClient {
      *         detect_voicemail_tone: true,
      *         input_modality: "speech",
      *         output_modality: "speech",
+     *         welcome_message_delay_ms: 0,
      *         configuration_endpoint: {
      *             url: "https://api.example.com/config",
      *             headers: {

@@ -9,4 +9,21 @@ export interface Voice {
     description: string | null;
     /** Presigned URL to the voice sample audio file. Expires in 7 days. */
     audio_url: string;
+    /** The voice's gender. `null` when not set. */
+    gender: Voice.Gender | null;
+    /** The voice's accent. `null` when not set. */
+    accent: string | null;
+    /** Tags describing the voice's style. */
+    style_tags: string[];
+    /** How well the voice speaks each language, keyed by language code: `1` supported, `2` proficient, `3` fluent, `4` native. Languages that are not listed are unrated. */
+    language_proficiency: Record<string, number>;
+}
+
+export namespace Voice {
+    /** The voice's gender. `null` when not set. */
+    export const Gender = {
+        Male: "male",
+        Female: "female",
+    } as const;
+    export type Gender = (typeof Gender)[keyof typeof Gender];
 }

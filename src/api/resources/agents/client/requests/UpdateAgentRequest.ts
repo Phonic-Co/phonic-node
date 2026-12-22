@@ -42,6 +42,7 @@ import type * as Phonic from "../../../../index.js";
  *         detect_voicemail_tone: true,
  *         input_modality: "speech",
  *         output_modality: "speech",
+ *         welcome_message_delay_ms: 0,
  *         configuration_endpoint: {
  *             url: "https://api.example.com/config",
  *             headers: {
@@ -152,6 +153,8 @@ export interface UpdateAgentRequest {
     input_modality?: UpdateAgentRequest.InputModality;
     /** How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`. */
     output_modality?: UpdateAgentRequest.OutputModality;
+    /** Milliseconds to wait before playing the welcome message. */
+    welcome_message_delay_ms?: number;
     /** When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options. */
     configuration_endpoint?: UpdateAgentRequest.ConfigurationEndpoint | null;
     /** Float between 0.0 and 1.0 representing the percentage of inbound calls handled by Agent. Requires `phone_number` to be set when less than 1.0. */

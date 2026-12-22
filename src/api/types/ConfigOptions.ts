@@ -56,6 +56,8 @@ export interface ConfigOptions {
     input_modality?: ConfigOptions.InputModality | undefined;
     /** How the agent replies. `"speech"` streams synthesized audio; `"text"` sends `audio_chunk` messages with text and an empty `audio`. Cannot change during a conversation. Must match `input_modality`. Defaults to the agent's `output_modality`, or `"speech"`. `"text"` is enabled only by request; see `input_modality`. */
     output_modality?: ConfigOptions.OutputModality | undefined;
+    /** Milliseconds to wait before playing the welcome message. Defaults to the agent's `welcome_message_delay_ms`, or `0`. */
+    welcome_message_delay_ms?: number | undefined;
     /** Whether the agent writes the no-input prompt from the conversation so far instead of repeating `no_input_poke_text`. */
     generate_no_input_poke_text?: boolean | undefined;
     /** Seconds of silence before the agent prompts the user. */
