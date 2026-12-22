@@ -17,16 +17,20 @@ export interface UpdateWorkspaceRequest {
     invite_link_allowed_domains?: string[];
     /** IP addresses or CIDR ranges allowed to access the workspace. */
     ip_allowlist?: string[];
-    /** Email alert recipients, keyed by alert type. Replaces the workspace's alerts; alert types omitted from this object are removed. */
+    /** Alert recipients to update, keyed by alert type. Alert types omitted from this object keep their stored recipients. */
     alerts?: UpdateWorkspaceRequest.Alerts;
 }
 
 export namespace UpdateWorkspaceRequest {
     /**
-     * Email alert recipients, keyed by alert type. Replaces the workspace's alerts; alert types omitted from this object are removed.
+     * Alert recipients to update, keyed by alert type. Alert types omitted from this object keep their stored recipients.
      */
     export interface Alerts {
         /** Recipients notified when an agent's configuration endpoint call fails. */
-        configuration_endpoint_error?: Phonic.WorkspaceAlert | undefined;
+        configuration_endpoint_error?: Phonic.WorkspaceAlertUpdate | undefined;
+        /** Recipients notified when the workspace approaches or reaches its concurrent conversations limit. */
+        workspace_concurrency_limit?: Phonic.WorkspaceAlertUpdate | undefined;
+        /** Recipients notified about billing. An API key cannot change these recipients; sending values that differ from the stored ones is rejected with a 403. */
+        billing?: Phonic.WorkspaceAlertUpdate | undefined;
     }
 }

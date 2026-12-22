@@ -14,4 +14,6 @@ export interface UpdateProjectRequest {
     default_agent?: string | null;
     /** Maximum number of concurrent conversations allowed for this project. When `null`, the workspace `max_active_conversations` limit is used. */
     max_active_conversations?: number | null;
+    /** Maximum number of conversations that can start per minute in this project. When `null`, the workspace limit is used. Cannot exceed the workspace limit. */
+    max_conversation_starts_per_minute?: number | null;
 }

@@ -62,6 +62,8 @@ export interface OutboundCallConfig {
     input_modality?: OutboundCallConfig.InputModality | undefined;
     /** How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. Defaults to the agent's `output_modality`, or `"speech"`. `"text"` is enabled only by request; see `input_modality`. */
     output_modality?: OutboundCallConfig.OutputModality | undefined;
+    /** Milliseconds to wait before playing the welcome message. Defaults to the agent's `welcome_message_delay_ms`, or `0`. */
+    welcome_message_delay_ms?: number | undefined;
     /** Array of built-in or custom tool names to use. A built-in tool can also be passed as an object to set its configuration, e.g. `{ "type": "built_in", "name": "choose_not_to_respond", "tool_config": { "respond_after_sec": 5 } }`. A bare name uses the tool's default configuration. */
     tools?: OutboundCallConfig.Tools.Item[] | undefined;
     /** When `true`, PII and PHI are redacted from text transcripts (e.g. replaced with tags like `[PHONE]`) and bleeped from audio recordings after the conversation ends. Requires the Enterprise plan; on other plans, a call with redaction enabled is rejected with `403` and code `redaction_not_allowed`. */

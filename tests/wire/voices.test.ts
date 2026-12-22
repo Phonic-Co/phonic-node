@@ -20,6 +20,10 @@ describe("VoicesClient", () => {
                     name: "Sabrina",
                     description: null,
                     audio_url: "https://example.com/audio/sabrina.wav",
+                    gender: "female",
+                    accent: "American",
+                    style_tags: ["warm", "friendly"],
+                    language_proficiency: { en: 4, es: 2 },
                 },
             ],
         };
@@ -95,6 +99,10 @@ describe("VoicesClient", () => {
                 name: "Sabrina",
                 description: null,
                 audio_url: "https://example.com/audio/sabrina.wav",
+                gender: "female",
+                accent: "American",
+                style_tags: ["warm", "friendly"],
+                language_proficiency: { en: 4, es: 2 },
             },
         };
 
