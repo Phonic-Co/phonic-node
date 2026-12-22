@@ -33,6 +33,7 @@ import type * as Phonic from "../../../../index.js";
  *             detect_voicemail_tone: true,
  *             input_modality: "speech",
  *             output_modality: "speech",
+ *             welcome_message_delay_ms: 0,
  *             tools: ["keypad_input"]
  *         },
  *         dry_run: false

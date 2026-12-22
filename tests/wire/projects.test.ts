@@ -21,6 +21,7 @@ describe("ProjectsClient", () => {
                     default_agent: { id: "agent_12cf6e88-c254-4d3e-a149-a7f1bdd22783", name: "support-agent" },
                     active_conversations: 3,
                     max_active_conversations: 50,
+                    max_conversation_starts_per_minute: null,
                 },
             ],
         };
@@ -209,6 +210,7 @@ describe("ProjectsClient", () => {
                 default_agent: { id: "agent_12cf6e88-c254-4d3e-a149-a7f1bdd22783", name: "support-agent" },
                 active_conversations: 3,
                 max_active_conversations: 50,
+                max_conversation_starts_per_minute: null,
             },
         };
 
@@ -546,6 +548,30 @@ describe("ProjectsClient", () => {
     });
 
     test("update (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PhonicClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { base: server.baseUrl, production: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/projects/nameOrId")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.projects.update("nameOrId");
+        }).rejects.toThrow(Phonic.ConflictError);
+    });
+
+    test("update (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new PhonicClient({
             maxRetries: 0,

@@ -17,16 +17,22 @@ export interface WorkspaceGetResponse {
     invite_link_allowed_domains: string[];
     /** IP addresses or CIDR ranges allowed to access the workspace. */
     ip_allowlist: string[];
-    /** Email alert recipients for the workspace, keyed by alert type. */
+    /** Whether the workspace is discoverable. */
+    is_discoverable: boolean;
+    /** Alert recipients for the workspace, keyed by alert type. */
     alerts: WorkspaceGetResponse.Alerts;
 }
 
 export namespace WorkspaceGetResponse {
     /**
-     * Email alert recipients for the workspace, keyed by alert type.
+     * Alert recipients for the workspace, keyed by alert type.
      */
     export interface Alerts {
         /** Recipients notified when an agent's configuration endpoint call fails. */
         configuration_endpoint_error: Phonic.WorkspaceAlert;
+        /** Recipients notified when the workspace approaches or reaches its concurrent conversations limit. */
+        workspace_concurrency_limit: Phonic.WorkspaceAlert;
+        /** Recipients notified about billing. */
+        billing: Phonic.WorkspaceAlert;
     }
 }
