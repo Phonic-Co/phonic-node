@@ -162,6 +162,7 @@ export class ConversationsClient {
      * @param {Phonic.ConversationsGetRequest} request
      * @param {ConversationsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Phonic.BadRequestError}
      * @throws {@link Phonic.UnauthorizedError}
      * @throws {@link Phonic.ForbiddenError}
      * @throws {@link Phonic.NotFoundError}
@@ -215,6 +216,8 @@ export class ConversationsClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Phonic.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
                     throw new Phonic.UnauthorizedError(
                         _response.error.body as Phonic.BasicError,
@@ -525,6 +528,7 @@ export class ConversationsClient {
      * @throws {@link Phonic.UnauthorizedError}
      * @throws {@link Phonic.ForbiddenError}
      * @throws {@link Phonic.NotFoundError}
+     * @throws {@link Phonic.UnprocessableEntityError}
      * @throws {@link Phonic.InternalServerError}
      *
      * @example
@@ -581,6 +585,8 @@ export class ConversationsClient {
                     throw new Phonic.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Phonic.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Phonic.UnprocessableEntityError(_response.error.body as Phonic.BasicError, _response.rawResponse);
                 case 500:
                     throw new Phonic.InternalServerError(
                         _response.error.body as Phonic.BasicError,
@@ -607,6 +613,7 @@ export class ConversationsClient {
      * @throws {@link Phonic.UnauthorizedError}
      * @throws {@link Phonic.ForbiddenError}
      * @throws {@link Phonic.NotFoundError}
+     * @throws {@link Phonic.UnprocessableEntityError}
      * @throws {@link Phonic.InternalServerError}
      *
      * @example
@@ -663,6 +670,8 @@ export class ConversationsClient {
                     throw new Phonic.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Phonic.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Phonic.UnprocessableEntityError(_response.error.body as Phonic.BasicError, _response.rawResponse);
                 case 500:
                     throw new Phonic.InternalServerError(
                         _response.error.body as Phonic.BasicError,
@@ -696,6 +705,7 @@ export class ConversationsClient {
      * @throws {@link Phonic.UnauthorizedError}
      * @throws {@link Phonic.ForbiddenError}
      * @throws {@link Phonic.NotFoundError}
+     * @throws {@link Phonic.UnprocessableEntityError}
      * @throws {@link Phonic.InternalServerError}
      *
      * @example
@@ -761,6 +771,8 @@ export class ConversationsClient {
                     throw new Phonic.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Phonic.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Phonic.UnprocessableEntityError(_response.error.body as Phonic.BasicError, _response.rawResponse);
                 case 500:
                     throw new Phonic.InternalServerError(
                         _response.error.body as Phonic.BasicError,
@@ -792,6 +804,7 @@ export class ConversationsClient {
      * @throws {@link Phonic.UnauthorizedError}
      * @throws {@link Phonic.ForbiddenError}
      * @throws {@link Phonic.NotFoundError}
+     * @throws {@link Phonic.UnprocessableEntityError}
      * @throws {@link Phonic.InternalServerError}
      *
      * @example
@@ -848,6 +861,8 @@ export class ConversationsClient {
                     throw new Phonic.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Phonic.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Phonic.UnprocessableEntityError(_response.error.body as Phonic.BasicError, _response.rawResponse);
                 case 500:
                     throw new Phonic.InternalServerError(
                         _response.error.body as Phonic.BasicError,
@@ -876,6 +891,7 @@ export class ConversationsClient {
      * @throws {@link Phonic.UnauthorizedError}
      * @throws {@link Phonic.ForbiddenError}
      * @throws {@link Phonic.NotFoundError}
+     * @throws {@link Phonic.UnprocessableEntityError}
      * @throws {@link Phonic.InternalServerError}
      *
      * @example
@@ -938,6 +954,8 @@ export class ConversationsClient {
                     throw new Phonic.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Phonic.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new Phonic.UnprocessableEntityError(_response.error.body as Phonic.BasicError, _response.rawResponse);
                 case 500:
                     throw new Phonic.InternalServerError(
                         _response.error.body as Phonic.BasicError,
