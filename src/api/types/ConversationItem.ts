@@ -71,6 +71,8 @@ export namespace ConversationItem {
             response_body: Record<string, unknown> | null;
             /** Whether the tool call timed out. */
             timed_out: boolean | null;
+            /** Whether the tool call was interrupted before it finished. */
+            interrupted: boolean;
             /** Error message if the tool call failed. */
             error_message: string | null;
         }
